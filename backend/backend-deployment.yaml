@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: disrupted-backend
+  namespace: disrupt-ed
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: disrupted-backend
+  template:
+    metadata:
+      labels:
+        app: disrupted-backend
+    spec:
+      containers:
+        - name: disrupted-backend
+          image: ghcr.io/replace-with-github-user/disrupted-backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              valueFrom:
+                configMapKeyRef:
+                  name: disrupted-backend-config
+                  key: ASPNETCORE_ENVIRONMENT
+            - name: ASPNETCORE_URLS
+              valueFrom:
+                configMapKeyRef:
+                  name: disrupted-backend-config
+                  key: ASPNETCORE_URLS
+            - name: ALLOWED_ORIGINS
+              valueFrom:
+                configMapKeyRef:
+                  name: disrupted-backend-config
+                  key: ALLOWED_ORIGINS
+            - name: ConnectionStrings__Default
+              valueFrom:
+                secretKeyRef:
+                  name: disrupted-backend-secrets
+                  key: CONNECTION_STRING
+            - name: Stripe__PublishableKey
+              valueFrom:
+                secretKeyRef:
+                  name: disrupted-backend-secrets
+                  key: STRIPE_PUBLISHABLE_KEY
+            - name: Stripe__SecretKey
+              valueFrom:
+                secretKeyRef:
+                  name: disrupted-backend-secrets
+                  key: STRIPE_SECRET_KEY
+            - name: Stripe__WebhookSecret
+              valueFrom:
+                secretKeyRef:
+                  name: disrupted-backend-secrets
+                  key: STRIPE_WEBHOOK_SECRET
+            - name: Resend__ApiKey
+              valueFrom:
+                secretKeyRef:
+                  name: disrupted-backend-secrets
+                  key: RESEND_API_KEY
+            - name: Resend__FromEmail
+              valueFrom:
+                configMapKeyRef:
+                  name: disrupted-backend-config
+                  key: RESEND_FROM_EMAIL
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 10

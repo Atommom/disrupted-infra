@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: disrupted-backend-config
+  namespace: disrupt-ed
+data:
+  ASPNETCORE_ENVIRONMENT: "Production"
+  ASPNETCORE_URLS: "http://+:8080"
+  ALLOWED_ORIGINS: "https://your-frontend-domain.example.com"
+  RESEND_FROM_EMAIL: "noreply@your-domain.example.com"
