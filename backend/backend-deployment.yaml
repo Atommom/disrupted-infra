@@ -13,10 +13,12 @@ spec:
       labels:
         app: disrupted-backend
     spec:
+      imagePullSecrets:
+        - name: ghcr-pull-secret
       containers:
         - name: disrupted-backend
-          image: ghcr.io/replace-with-github-user/disrupted-backend:latest
-          imagePullPolicy: IfNotPresent
+          image: ghcr.io/atommom/disrupted-backend:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8080
           env:
@@ -35,6 +37,16 @@ spec:
                 configMapKeyRef:
                   name: disrupted-backend-config
                   key: ALLOWED_ORIGINS
+            - name: OIDM__Issuer
+              valueFrom:
+                configMapKeyRef:
+                  name: disrupted-backend-config
+                  key: OIDM_ISSUER
+            - name: OIDM__ClientId
+              valueFrom:
+                configMapKeyRef:
+                  name: disrupted-backend-config
+                  key: OIDM_CLIENT_ID
             - name: ConnectionStrings__Default
               valueFrom:
                 secretKeyRef:

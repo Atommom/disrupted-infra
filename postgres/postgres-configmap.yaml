@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-config
+  namespace: disrupt-ed
+data:
+  postgres.conf: |
+    listen_addresses = '*'
+    max_connections = 200
+    log_destination = 'stderr'
+    logging_collector = off
+    log_statement = 'none'
+    log_min_duration_statement = 250
+    wal_level = replica
+    synchronous_commit = on

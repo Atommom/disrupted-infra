@@ -6,5 +6,7 @@ metadata:
 data:
   ASPNETCORE_ENVIRONMENT: "Production"
   ASPNETCORE_URLS: "http://+:8080"
-  ALLOWED_ORIGINS: "https://your-frontend-domain.example.com"
+  ALLOWED_ORIGINS: "http://localhost:5173"
   RESEND_FROM_EMAIL: "noreply@your-domain.example.com"
+  OIDM_ISSUER: "https://oidm-api-dev.liberate-ed.io"
+  OIDM_CLIENT_ID: "019deb9e-bace-75b0-8613-b9461091948f"
